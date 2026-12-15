@@ -21,11 +21,13 @@ el vault, que es un repo PRIVADO, y aqui se busca en los dos sitios.
 import io, os, re, sys
 
 BASE = os.path.dirname(os.path.abspath(__file__))
-# crm-web -> fuerza-venta-espana -> CLAUDE
-RAIZ = os.path.dirname(os.path.dirname(BASE))
+# La raíz del workspace es la carpeta con .mcp.json (15-dic-2026: crm-web pasó a 20_VETA-OPS/ventas-espana)
+RAIZ = BASE
+while not os.path.exists(os.path.join(RAIZ, ".mcp.json")) and os.path.dirname(RAIZ) != RAIZ:
+    RAIZ = os.path.dirname(RAIZ)
 FUENTES = [
     os.path.join(BASE, ".original", "index.html"),
-    os.path.join(RAIZ, "Obsidian", "Segundo_Cerebro_AI-OPS", "projects", "crm-janice", "fuente", "index.html"),
+    os.path.join(RAIZ, "10_SEGUNDO-CEREBRO", "Segundo_Cerebro_AI-OPS", "projects", "crm-janice", "fuente", "index.html"),
 ]
 
 ruta = next((f for f in FUENTES if os.path.exists(f)), None)
